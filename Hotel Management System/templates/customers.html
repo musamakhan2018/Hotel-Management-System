@@ -1,0 +1,24 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Customers</h2>
+<table border="1" cellpadding="10">
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Phone</th>
+<th>Email</th>
+<th>Address</th>
+</tr>
+
+{% for customer in customers %}
+<tr>
+<td>{{ customer['CustomerID'] }}</td>
+<td>{{ customer['CustomerName'] }}</td>
+<td>{{ customer['Phone'] }}</td>
+<td>{{ customer['Email'] }}</td>
+<td>{{ customer['Address'] }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

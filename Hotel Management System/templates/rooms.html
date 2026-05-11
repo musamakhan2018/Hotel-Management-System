@@ -1,0 +1,37 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Room Inventory</h2>
+    <a href="/add_room" class="btn btn-success">+ Add Room</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Room Type</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for room in rooms %}
+                <tr>
+                    <td><span class="badge bg-secondary">#{{ room['RoomID'] }}</span></td>
+                    <td><strong>{{ room['RoomType'] }}</strong></td>
+                    <td>${{ room['Price'] }}</td>
+                    <td>
+                        <span class="badge {% if room['Status'] == 'Available' %}bg-success{% else %}bg-danger{% endif %}">
+                            {{ room['Status'] }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="display-4 fw-bold text-dark">Hotel Admin Dashboard</h1>
+    <p class="lead text-muted">Manage your guests, rooms, and bookings from one place.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="display-6 mb-3">👥</div>
+                <h3 class="card-title">Customers</h3>
+                <p class="card-text text-muted">Register new guests or view your existing customer database.</p>
+                <div class="d-grid gap-2">
+                    <a href="/add_customer" class="btn btn-primary">Add New Customer</a>
+                    <a href="/customers" class="btn btn-outline-primary">View All Customers</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="display-6 mb-3">🛌</div>
+                <h3 class="card-title">Rooms</h3>
+                <p class="card-text text-muted">Update room availability, pricing, and room types.</p>
+                <div class="d-grid gap-2">
+                    <a href="/add_room" class="btn btn-success">Add New Room</a>
+                    <a href="/rooms" class="btn btn-outline-success">View Room Status</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

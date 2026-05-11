@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm border-0 p-4">
+    <div class="d-flex align-items-center mb-4">
+        <a href="/rooms" class="btn btn-sm btn-outline-secondary me-3">&larr; Back</a>
+        <h2 class="mb-0">Add New Room</h2>
+    </div>
+
+    <form method="POST">
+        <div class="row">
+            <div class="col-md-8 mb-3">
+                <div class="form-floating">
+                    <input type="text" class="form-control" name="room_type" id="room_type" placeholder="e.g. Deluxe Suite" required>
+                    <label for="room_type">Room Type (e.g., Deluxe, Single)</label>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="form-floating">
+                    <input type="number" class="form-control" name="price" id="price" placeholder="Price" required>
+                    <label for="price">Price per Night ($)</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label text-muted small fw-bold">Initial Room Status</label>
+            <select class="form-select form-select-lg" name="status">
+                <option value="Available" selected>Available</option>
+                <option value="Booked">Booked</option>
+                <option value="Maintenance">Under Maintenance</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-success btn-lg w-100">Confirm and Save Room</button>
+    </form>
+</div>
+{% endblock %}
